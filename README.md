@@ -4,7 +4,7 @@ Public website and secure cadet portal for the NCC unit at **The National Degree
 
 ## Run the public website
 
-The site is static. Enable **Settings → Pages → Build and deployment → GitHub Actions** for this repository; after that, every push to `main` publishes through `.github/workflows/deploy.yml`. Serve the repository root over HTTP for local development (ES modules do not run from `file://`), for example:
+The site is static. The workflow in `.github/workflows/deploy.yml` attempts to enable GitHub Pages on its first run, then publishes every push to `main`. If repository policy blocks automatic enablement, select **Settings → Pages → Build and deployment → GitHub Actions** once. Serve the repository root over HTTP for local development (ES modules do not run from `file://`), for example:
 
 ```sh
 python3 -m http.server 8000
